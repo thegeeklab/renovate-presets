@@ -4,7 +4,7 @@
   "extends": ["github>thegeeklab/renovate-presets:base"],
   "packageRules": [
     {
-      "managers": ["terraform"],
+      "matchManagers": ["terraform"],
       "matchPackageNames": ["hashicorp/terraform"],
       "enabled": false
     }
@@ -12,7 +12,7 @@
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": ["^terraform/.+.tf$", "^.woodpecker/.+.ya?ml$"],
+      "managerFilePatterns": ["/(^|/).*\\.tf$/", "/(^|/).*\\.tofu$/", "/(^|/)\\.woodpecker/.+\\.ya?ml$/"],
       "matchStrings": [
         "required_version = \"?(?:[=><\\s]+)?(?<currentValue>[^\"]+)\"?",
         "tofu_version: \"?(?<currentValue>.*?)\"?\\s"

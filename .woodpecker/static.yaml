@@ -1,0 +1,12 @@
+---
+when:
+  - event: [pull_request, tag]
+  - event: [push, manual]
+    branch:
+      - ${CI_REPO_DEFAULT_BRANCH}
+
+steps:
+  - name: renovate-config-validator
+    image: ghcr.io/renovatebot/renovate:45
+    commands:
+      - renovate-config-validator --strict --no-global *.json

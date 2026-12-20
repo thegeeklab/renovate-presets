@@ -3,19 +3,19 @@
   "description": ["Preset for use with Kubernetes repositories"],
   "extends": ["github>thegeeklab/renovate-presets:base"],
   "flux": {
-    "fileMatch": ["^flux/.+\\.ya?ml$"]
+    "managerFilePatterns": ["/^flux/.+\\.ya?ml$/"]
   },
   "helm-values": {
-    "fileMatch": [
-      "^flux/(?:.+/)overlays/(?:.+/)patches/(?:helmrelease)\\.ya?ml$",
-      "^ansible/services/(?:.+/)helm/(?:.+/)release.ya?ml$"
+    "managerFilePatterns": [
+      "/^flux/(?:.+/)overlays/(?:.+/)patches/(?:helmrelease)\\.ya?ml$/",
+      "/^ansible/services/(?:.+/)helm/(?:.+/)release.ya?ml$/"
     ],
     "pinDigests": true
   },
   "kubernetes": {
-    "fileMatch": [
-      "^flux/(?:.+/)overlays/(?:.+/)patches/(?:deployment|cronjob|statefulset|postgrescluster|minioTenant)\\.ya?ml$",
-      "^ansible/services/(?:.+/)kustomization/(?:.+/)component.ya?ml$"
+    "managerFilePatterns": [
+      "/^flux/(?:.+/)overlays/(?:.+/)patches/(?:deployment|cronjob|statefulset|postgrescluster|minioTenant)\\.ya?ml$/",
+      "/^ansible/services/(?:.+/)kustomization/(?:.+/)component.ya?ml$/"
     ]
   },
   "packageRules": [
@@ -37,15 +37,15 @@
     },
     {
       "description": "Disable kubernetes-api datasource",
-      "datasources": ["kubernetes-api"],
+      "matchDatasources": ["kubernetes-api"],
       "enabled": false
     }
   ],
   "customManagers": [
     {
       "customType": "regex",
-      "fileMatch": [
-        "^flux/(?:.+/)overlays/(?:.+/)patches/(?:deployment|statefulset|postgrescluster)\\.ya?ml$"
+      "managerFilePatterns": [
+        "/^flux/(?:.+/)overlays/(?:.+/)patches/(?:deployment|statefulset|postgrescluster)\\.ya?ml$/"
       ],
       "matchStrings": [
         "\\s+(?:imageName):\\s+\"?'?(?<depName>[^:\\s]+):(?<currentValue>[^\"'@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\"?'?",
@@ -56,7 +56,7 @@
     },
     {
       "customType": "regex",
-      "fileMatch": ["^flux/(?:.+/)overlays/(?:.+/)(?:configmap)\\.ya?ml$"],
+      "managerFilePatterns": ["/^flux/(?:.+/)overlays/(?:.+/)(?:configmap)\\.ya?ml$/"],
       "matchStrings": [
         ".+(?:_IMAGE):\\s+\"?'?(?<depName>[^:\\s]+):(?<currentValue>[^\"'@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\"?'?"
       ],
@@ -64,7 +64,7 @@
     },
     {
       "customType": "regex",
-      "fileMatch": ["^flux/crds/.+\\.ya?ml$"],
+      "managerFilePatterns": ["/^flux/crds/.+\\.ya?ml$/"],
       "matchStrings": [
         "# renovate: registryUrl=(?<registryUrl>.*?) chart=(?<depName>.*)\\s.+k8up-(?<currentValue>.*?)/.+"
       ],
@@ -73,7 +73,7 @@
     },
     {
       "customType": "regex",
-      "fileMatch": ["^flux/apps/.+/kustomization\\.ya?ml$"],
+      "managerFilePatterns": ["/^flux/apps/.+/kustomization\\.ya?ml$/"],
       "matchStrings": [
         "https://github\\.com/(?<depName>[^/]+/[^/]+)(?://.*?)?\\?ref=(?<currentValue>[^\\s]+)"
       ],
@@ -81,7 +81,7 @@
     },
     {
       "customType": "regex",
-      "fileMatch": ["^flux/(?:.+/)overlays/.+/(?:renovatejob|envoy)\\.ya?ml$"],
+      "managerFilePatterns": ["/^flux/(?:.+/)overlays/.+/(?:renovatejob|envoy)\\.ya?ml$/"],
       "matchStrings": [
         "\\s+(?:image):\\s+\"?'?(?<depName>[^:\\s]+):(?<currentValue>[^\"'@\\s]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?\"?'?"
       ],
